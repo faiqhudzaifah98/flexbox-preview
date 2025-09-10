@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexBox Playground - Belajar Flexbox dengan Interaktif</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .tagline {
+            color: var(--gray-600);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .controls {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .preview {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: var(--gray-200);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: var(--gray-300);
+        }
+
+        button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .flex-container {
+            display: flex;
+            min-height: 300px;
+            border: 2px dashed var(--gray-400);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: var(--gray-100);
+            transition: var(--transition);
+        }
+
+        .flex-item {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 4px;
+            min-width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .flex-item:nth-child(2n) {
+            background: var(--accent);
+        }
+
+        .flex-item:nth-child(3n) {
+            background: var(--success);
+        }
+
+        .code-output {
+            background: var(--gray-800);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin-top: auto;
+        }
+
+        .code-line {
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .property {
+            color: var(--warning);
+        }
+
+        .value {
+            color: var(--success);
+        }
+
+        .explanation {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            grid-column: 1 / -1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--gray-600);
+        }
+
+        .highlight {
+            background: #fff8e1;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FlexBox Playground</h1>
+            <p class="tagline">Belajar dan bereksperimen dengan CSS Flexbox secara interaktif</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls">
+                <h2 class="section-title">Kontrol Flexbox</h2>
+                
+                <div class="control-group">
+                    <label class="control-label">flex-direction</label>
+                    <div class="button-group">
+                        <button data-property="flex-direction" data-value="row" class="active">row</button>
+                        <button data-property="flex-direction" data-value="row-reverse">row-reverse</button>
+                        <button data-property="flex-direction" data-value="column">column</button>
+                        <button data-property="flex-direction" data-value="column-reverse">column-reverse</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">justify-content</label>
+                    <div class="button-group">
+                        <button data-property="justify-content" data-value="flex-start" class="active">flex-start</button>
+                        <button data-property="justify-content" data-value="flex-end">flex-end</button>
+                        <button data-property="justify-content" data-value="center">center</button>
+                        <button data-property="justify-content" data-value="space-between">space-between</button>
+                        <button data-property="justify-content" data-value="space-around">space-around</button>
+                        <button data-property="justify-content" data-value="space-evenly">space-evenly</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">align-items</label>
+                    <div class="button-group">
+                        <button data-property="align-items" data-value="stretch" class="active">stretch</button>
+                        <button data-property="align-items" data-value="flex-start">flex-start</button>
+                        <button data-property="align-items" data-value="flex-end">flex-end</button>
+                        <button data-property="align-items" data-value="center">center</button>
+                        <button data-property="align-items" data-value="baseline">baseline</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">flex-wrap</label>
+                    <div class="button-group">
+                        <button data-property="flex-wrap" data-value="nowrap" class="active">nowrap</button>
+                        <button data-property="flex-wrap" data-value="wrap">wrap</button>
+                        <button data-property="flex-wrap" data-value="wrap-reverse">wrap-reverse</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">align-content</label>
+                    <div class="button-group">
+                        <button data-property="align-content" data-value="stretch" class="active">stretch</button>
+                        <button data-property="align-content" data-value="flex-start">flex-start</button>
+                        <button data-property="align-content" data-value="flex-end">flex-end</button>
+                        <button data-property="align-content" data-value="center">center</button>
+                        <button data-property="align-content" data-value="space-between">space-between</button>
+                        <button data-property="align-content" data-value="space-around">space-around</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview">
+                <h2 class="section-title">Preview</h2>
+                
+                <div class="flex-container">
+                    <div class="flex-item">1</div>
+                    <div class="flex-item">2</div>
+                    <div class="flex-item">3</div>
+                    <div class="flex-item">4</div>
+                    <div class="flex-item">5</div>
+                </div>
+                
+                <div class="code-output">
+                    <span class="code-line">.flex-container {</span>
+                    <span class="code-line">  display: <span class="property">flex</span>;</span>
+                    <span class="code-line">  flex-direction: <span class="property" id="code-direction">row</span>;</span>
+                    <span class="code-line">  justify-content: <span class="property" id="code-justify">flex-start</span>;</span>
+                    <span class="code-line">  align-items: <span class="property" id="code-align">stretch</span>;</span>
+                    <span class="code-line">  flex-wrap: <span class="property" id="code-wrap">nowrap</span>;</span>
+                    <span class="code-line">  align-content: <span class="property" id="code-align-content">stretch</span>;</span>
+                    <span class="code-line">}</span>
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h2 class="section-title">Penjelasan Flexbox</h2>
+                <p>Flexbox adalah model layout CSS yang dirancang untuk membuat distribusi ruang dan alignment item dalam container menjadi lebih efisien, bahkan ketika ukuran item tidak diketahui atau dinamis.</p>
+                
+                <p><span class="highlight">flex-direction</span> menentukan arah sumbu utama (main axis) untuk penempatan item.</p>
+                <p><span class="highlight">justify-content</span> mengatur alignment item sepanjang sumbu utama.</p>
+                <p><span class="highlight">align-items</span> mengatur alignment item sepanjang sumbu silang (cross axis).</p>
+                <p><span class="highlight">flex-wrap</span> menentukan apakah item-item harus dipaksa dalam satu baris atau dapat dibungkus ke beberapa baris.</p>
+                <p><span class="highlight">align-content</span> mengatur bagaimana garis-garis flex didistribusikan sepanjang sumbu silang.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2023 FlexBox Playground - Tool interaktif untuk belajar CSS Flexbox</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const flexContainer = document.querySelector('.flex-container');
+            const buttons = document.querySelectorAll('button');
+            const codeElements = {
+                direction: document.getElementById('code-direction'),
+                justify: document.getElementById('code-justify'),
+                align: document.getElementById('code-align'),
+                wrap: document.getElementById('code-wrap'),
+                alignContent: document.getElementById('code-align-content')
+            };
+
+            // Set initial active button state
+            buttons.forEach(button => {
+                if (button.classList.contains('active')) {
+                    const property = button.getAttribute('data-property');
+                    const value = button.getAttribute('data-value');
+                    flexContainer.style[property] = value;
+                }
+            });
+
+            // Add click event listeners to all buttons
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const property = this.getAttribute('data-property');
+                    const value = this.getAttribute('data-value');
+                    
+                    // Update flex container style
+                    flexContainer.style[property] = value;
+                    
+                    // Update code display
+                    if (codeElements[property]) {
+                        codeElements[property].textContent = value;
+                    } else {
+                        // Handle properties with hyphens
+                        const key = property.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+                        if (codeElements[key]) {
+                            codeElements[key].textContent = value;
+                        }
+                    }
+                    
+                    // Update active state
+                    document.querySelectorAll(`button[data-property="${property}"]`).forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
